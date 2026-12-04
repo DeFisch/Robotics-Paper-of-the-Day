@@ -494,6 +494,12 @@
     "name": "Lulu Peng",
     "papers": 4
   },
+  "peng qi": {
+    "citations": 2,
+    "h_index": 1,
+    "name": "Q. Peng",
+    "papers": 6
+  },
   "prabhu nithin gollapudi": null,
   "qingyi chen": {
     "citations": 126,
@@ -548,6 +554,12 @@
     "h_index": 2,
     "name": "Shikun Ban",
     "papers": 4
+  },
+  "shuang liang": {
+    "citations": 405,
+    "h_index": 10,
+    "name": "S. Liang",
+    "papers": 17
   },
   "shujian yu": {
     "citations": 38,
