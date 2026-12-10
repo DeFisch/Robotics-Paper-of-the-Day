@@ -200,6 +200,12 @@
     "name": "H. Sier",
     "papers": 10
   },
+  "hai nhan le": {
+    "citations": 23,
+    "h_index": 3,
+    "name": "H. N. Le",
+    "papers": 12
+  },
   "hangong chen": {
     "citations": 13,
     "h_index": 3,
@@ -303,6 +309,7 @@
     "name": "J. Qian",
     "papers": 4
   },
+  "josie hughes": null,
   "jun ma": {
     "citations": 168,
     "h_index": 2,
@@ -468,6 +475,12 @@
     "name": "Nikolaos Stathoulopoulos",
     "papers": 19
   },
+  "nima sedaghat": {
+    "citations": 961,
+    "h_index": 14,
+    "name": "N. Sedaghat",
+    "papers": 36
+  },
   "nuno gracias": {
     "citations": 3542,
     "h_index": 34,
@@ -579,6 +592,12 @@
     "name": "S. Bayer",
     "papers": 3
   },
+  "t. thang vo-doan": {
+    "citations": 732,
+    "h_index": 16,
+    "name": "T. T. Vo-Doan",
+    "papers": 41
+  },
   "tadayoshi aoyama": {
     "citations": 1471,
     "h_index": 21,
@@ -654,6 +673,12 @@
     "papers": 70
   },
   "yantian zha": null,
+  "yanyuan qiao": {
+    "citations": 1224,
+    "h_index": 18,
+    "name": "Yanyuan Qiao",
+    "papers": 32
+  },
   "yasuhisa hasegawa": {
     "citations": 123,
     "h_index": 4,
