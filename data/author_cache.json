@@ -164,6 +164,7 @@
     "name": "Erdi Sayar",
     "papers": 17
   },
+  "feng zheng": null,
   "gahye lee": {
     "citations": 22,
     "h_index": 1,
@@ -309,6 +310,12 @@
     "name": "J. Qian",
     "papers": 4
   },
+  "jonghyun kang": {
+    "citations": 811,
+    "h_index": 18,
+    "name": "Jong-Goo Kang",
+    "papers": 44
+  },
   "josie hughes": null,
   "jun ma": {
     "citations": 168,
@@ -449,6 +456,12 @@
     "papers": 4
   },
   "mingyu wang": null,
+  "minho hwang": {
+    "citations": 262,
+    "h_index": 6,
+    "name": "Min-Ho Hwang",
+    "papers": 15
+  },
   "mohammad hossein moaiyeri": {
     "citations": 5563,
     "h_index": 40,
@@ -647,6 +660,12 @@
     "h_index": 1,
     "name": "Jaeyoon Shin",
     "papers": 4
+  },
+  "xi jiang": {
+    "citations": 63,
+    "h_index": 2,
+    "name": "Jianghuan Xi",
+    "papers": 5
   },
   "xiao liang": {
     "citations": 0,
