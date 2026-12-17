@@ -134,6 +134,12 @@
     "name": "Donggeun Kim",
     "papers": 3
   },
+  "efi psomopoulou": {
+    "citations": 537,
+    "h_index": 13,
+    "name": "Efi Psomopoulou",
+    "papers": 38
+  },
   "eiichi yoshida": {
     "citations": 29,
     "h_index": 3,
@@ -328,6 +334,12 @@
     "h_index": 11,
     "name": "Jun Miyazaki",
     "papers": 91
+  },
+  "kaichen shi": {
+    "citations": 0,
+    "h_index": 0,
+    "name": "Shi Kaichen",
+    "papers": 1
   },
   "kenta yokoe": {
     "citations": 96,
@@ -667,6 +679,12 @@
     "name": "Jianghuan Xi",
     "papers": 5
   },
+  "xiao he": {
+    "citations": 3,
+    "h_index": 1,
+    "name": "Xiao-he He",
+    "papers": 5
+  },
   "xiao liang": {
     "citations": 0,
     "h_index": 0,
@@ -770,6 +788,12 @@
     "citations": 0,
     "h_index": 0,
     "name": "\u7f57\u6cfd\u4ec1 Luo Zeren",
+    "papers": 2
+  },
+  "zeyi liu": {
+    "citations": 29,
+    "h_index": 2,
+    "name": "Ze-Xuan Liu",
     "papers": 2
   },
   "zhengying zhu": {
