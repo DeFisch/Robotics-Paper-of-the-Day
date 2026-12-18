@@ -231,6 +231,12 @@
     "name": "Chen Haofeng",
     "papers": 6
   },
+  "haoyuan chen": {
+    "citations": 1,
+    "h_index": 1,
+    "name": "Haoyu Chen",
+    "papers": 3
+  },
   "harry zhang": {
     "citations": 281,
     "h_index": 7,
@@ -537,6 +543,12 @@
     "h_index": 1,
     "name": "Q. Peng",
     "papers": 6
+  },
+  "pengfei zhou": {
+    "citations": 88,
+    "h_index": 4,
+    "name": "Pengfei Zhou",
+    "papers": 14
   },
   "prabhu nithin gollapudi": null,
   "qingyi chen": {
