@@ -1,6 +1,47 @@
 {
-  "updated": "2026-12-18T18:02:06Z",
+  "updated": "2026-12-19T17:29:22Z",
   "papers": [
+    {
+      "id": "2612.29441",
+      "title": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
+      "authors": [
+        "Yiwei Lyu",
+        "Stefano Ambrogio",
+        "Ziyun Li",
+        "Anxhelo Diko",
+        "Honglak Lee",
+        "Todd C. Hollon",
+        "Chiao Liu",
+        "Barbara De Salvo",
+        "Jieyu Lin"
+      ],
+      "abstract": "Zero-shot robotic planning with latent world models is a promising approach towards enabling manipulation without task-specific training. Existing approaches typically rely on a single camera view, limiting the precision of three-dimensional perception and robustness to occlusion. Extending these models to multiple views can improve planning accuracy, but substantially increases computational cost, making repeated world-model inference prohibitively expensive. In this work, we introduce Multi-view Efficiency-Oriented World Model (MEO-WM), an efficient action-conditioned V-JEPA-based world model that jointly predicts future representations of multiple camera views using a computationally efficient predictor architecture. MEO-WM achieves approximately 6x lower predictor FLOPs than a naive three-view extension of V-JEPA-AC baseline, while requiring 2x less predictor computation than the original single-view V-JEPA-AC. Extensive experiments on both simulated and real-world robotic environments demonstrate that MEO-WM maintains strong planning accuracy and task success rates while reducing inference latency. Furthermore, we introduce Dynamic View Weighting (DVW), which adaptively adjusts the relative contributions of individual views to the planning objective to enable non-greedy, U-shaped manipulation trajectories without explicitly specified intermediate subgoals or hierarchical planning. Together, our results demonstrate that MEO-WM can simultaneously improve planning accuracy, computational efficiency, and task-solving capabilities for zero-shot robotic manipulation.",
+      "url": "https://arxiv.org/abs/2612.29441",
+      "pdf": "https://arxiv.org/pdf/2612.29441",
+      "published": "2026-12-17",
+      "primary_category": "cs.CV",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation",
+        "Perception / vision"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 6,
+        "novelty": 5,
+        "topic": "VLA / world-model planning for table-top manipulation",
+        "reason": "Directly targets zero-shot manipulation planning with a multi-view latent world model and reports real-robot results, though the gains are mostly efficiency-oriented and the abstract is light on methodological detail."
+      },
+      "verdict": "include"
+    },
     {
       "id": "2612.29411",
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
@@ -35,7 +76,7 @@
         "quality": 8,
         "novelty": 7,
         "topic": "Robot data curation for imitation learning",
-        "reason": "Directly addresses demonstration quality for table-top manipulation policies with an information-theoretic observability score, validated on real-robot tasks and showing a 20.5-point gain while discarding 40% of the data."
+        "reason": "Gives an information-theoretic way to filter demonstrations that omit action-relevant observations, validated on table-top manipulation with real-robot experiments and a 20.5-point success gain while keeping 60% of the data."
       },
       "verdict": "include"
     },
@@ -85,10 +126,10 @@
       },
       "scores": {
         "relevance": 9,
-        "quality": 7,
-        "novelty": 6,
-        "topic": "VLA / egocentric human video pretraining",
-        "reason": "Directly on target: a VLA pretrained on large-scale egocentric human video with table-top and dexterous evaluation on RoboCasa, plus ablations on supervision design, though the abstract's claims need the full paper to verify."
+        "quality": 6,
+        "novelty": 7,
+        "topic": "VLA / learned robot manipulation from egocentric human video",
+        "reason": "Directly addresses VLA pretraining on egocentric human video with tabletop and dexterous manipulation evaluations and useful ablations on supervision design, though the abstract's large-scale claims are unverified and the action-label pipeline for human video is a known approach."
       },
       "verdict": "include"
     },
@@ -125,7 +166,7 @@
         "quality": 7,
         "novelty": 6,
         "topic": "World-action models / VLA policy",
-        "reason": "Directly targets table-top manipulation policies with specific benchmark results on RoboTwin 2.0 and LIBERO, and shows a from-scratch model beating multi-billion-parameter pretrained baselines at 15-30 Hz on a consumer GPU, though the rolling multi-horizon design is a fairly incremental extension of existing WAMs."
+        "reason": "Directly targets table-top manipulation policy learning with strong benchmark comparisons (RoboTwin 2.0, LIBERO, MIKASA) against multi-billion-parameter pretrained VLAs, though the novelty is an efficiency-focused variant of existing world-action models."
       },
       "verdict": "include"
     },
@@ -155,11 +196,11 @@
         "reason": "not checked"
       },
       "scores": {
-        "relevance": 9,
+        "relevance": 7,
         "quality": 7,
         "novelty": 8,
-        "topic": "VLM-driven dexterous manipulation policy synthesis",
-        "reason": "Directly targets dexterous table-top hand manipulation with a novel gradient-free, weight-space policy-synthesis approach that is validated on real hardware, though the sim-to-real claims rest on a small task set and an abstract-only assessment."
+        "topic": "Dexterous manipulation / VLM-programmed policies",
+        "reason": "A VLM writes a small policy network's weights from scratch and refines it between rollouts, with real-hardware dexterous-hand results at very low rollout counts, which is a novel and well-specified alternative to VLA-style learning for table-top manipulation."
       },
       "verdict": "include"
     },
@@ -190,9 +231,88 @@
       "scores": {
         "relevance": 8,
         "quality": 7,
-        "novelty": 7,
-        "topic": "Learned manipulation policies (flow-based RL)",
-        "reason": "Directly targets fine-tuning generalist flow policies like \u03c00.5 with online RL, with real-robot table-top validation and broad OGBench evaluation, though the gains are mostly on simulated benchmarks and the method stacks several technical components that are hard to assess from the abstract alone."
+        "novelty": 8,
+        "topic": "VLA / learned manipulation policy RL",
+        "reason": "Directly targets online RL fine-tuning of flow policies for generalist robot control, with real-robot validation on fine-grained manipulation of a frozen pi_0.5 policy, though the 50-task OGBench results are simulation-heavy and the real-robot evidence is limited to two tasks."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.29272",
+      "title": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+      "authors": [
+        "Long Yang",
+        "Xiaohang Shi",
+        "Xianchi Deng",
+        "Chao Wang",
+        "Siyu Zhang",
+        "Biao Wang",
+        "Zhiyu Duan",
+        "Ze Yu",
+        "Botao Liu",
+        "Kangjun Guo",
+        "Jie Zhao",
+        "Kai Liu",
+        "Bin Xie",
+        "Tiancai Wang"
+      ],
+      "abstract": "Obtaining high-performance, deployable robot policies from real-world interaction remains costly in time, computation, and human effort. We present DexLoop, an asynchronous edge-cloud infrastructure for efficient real-robot policy post-training. DexLoop decouples robot execution from cloud-side learning, enabling asynchronous real-world interaction and policy improvement. In single-task evaluations on Dexmal Mirror robots, policies post-trained with DexLoop achieve 95.0% average autonomous success on 10 tasks from RoboChallenge Table30 V2 and 93.1% across 16 challenging manipulation tasks spanning long-horizon, deformable-object, contact-rich, and open-set scenarios. Moreover, the online HIL workflow reduces end-to-end post-training turnaround by 3.9-8.3x and operator collection time by 2x compared with iterative offline SFT + HG-DAgger. System evaluations further demonstrate concurrent operation across 1-16 physical robots and continued cloud training during injected client failures.",
+      "url": "https://arxiv.org/abs/2612.29272",
+      "pdf": "https://arxiv.org/pdf/2612.29272",
+      "published": "2026-12-17",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 7,
+        "novelty": 6,
+        "topic": "VLA post-training infrastructure",
+        "reason": "Directly targets real-robot post-training of table-top manipulation policies with concrete success rates and turnaround gains over offline SFT + HG-DAgger, though the value rests on a systems contribution whose baselines and evaluation details the abstract leaves unclear."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.29261",
+      "title": "Imitative Autonomous Play for Robotic World Model Data Collection",
+      "authors": [
+        "Albert J. Zhai",
+        "Huang Huang",
+        "Yide Shentu",
+        "Philipp Wu"
+      ],
+      "abstract": "World models enable robots to predict the dynamics of their environment, opening up new avenues for policy improvement and evaluation. One of the most important drivers for the accuracy of a world model is its training data -- a robust dynamics model requires training data that covers a diverse spectrum of physical interactions. A viable method for acquiring such training data is collecting exploratory \"play\" data through teleoperation. However, this is a costly approach due to the human labor required. In this work, we investigate the possibility of learning an autonomous play policy from a small amount of human-teleoperated play, using modern behavior cloning techniques. We measure the training utility of the data collected by such imitative auto-play (IAP) policies and compare it to teleoperated play data. The results show that IAP provides a promising pathway towards more efficient data collection with reduced human involvement.",
+      "url": "https://arxiv.org/abs/2612.29261",
+      "pdf": "https://arxiv.org/pdf/2612.29261",
+      "published": "2026-12-17",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 7,
+        "quality": 6,
+        "novelty": 5,
+        "topic": "VLA / robot policy",
+        "reason": "Uses behavior cloning to learn autonomous play policies that generate data for robot world models, a practical data-collection angle tied to manipulation, though the abstract is short on experimental detail and the claimed benefit is only stated as promising."
       },
       "verdict": "include"
     },
@@ -228,11 +348,11 @@
         "reason": "not checked"
       },
       "scores": {
-        "relevance": 8,
-        "quality": 7,
-        "novelty": 7,
-        "topic": "VLA / closed-loop post-training for driving policies",
-        "reason": "Closed-loop flow-matching post-training of a VLA-style driving policy with a scalable infrastructure and clear simulator results, though it is driving-focused rather than table-top manipulation and the gains are only from simulation."
+        "relevance": 7,
+        "quality": 6,
+        "novelty": 6,
+        "topic": "VLA / closed-loop post-training for AV policies",
+        "reason": "Closed-loop post-training of flow-matching VLA driving policies is adjacent to the VLA focus, but it targets autonomous driving rather than table-top manipulation, so relevance is moderate; the method is reasonably novel and the reported gains are large, though they come from a single simulator."
       },
       "verdict": "include"
     },
