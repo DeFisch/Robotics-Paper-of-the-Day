@@ -1,6 +1,709 @@
 {
-  "updated": "2026-12-22T19:52:22Z",
+  "updated": "2026-12-23T19:31:13Z",
   "papers": [
+    {
+      "id": "2612.37738",
+      "title": "Ordered Action Transport for Generative Robot Policies",
+      "authors": [
+        "Guanting Ye",
+        "Wenhao Yu",
+        "Fangchuan Wang",
+        "Jiahao Li",
+        "Haohan Geng",
+        "Sai Li",
+        "Qiyan Zhao",
+        "Xiaofeng Zhang",
+        "Mingkai Li",
+        "Sin-Chi Kuok",
+        "Jianmin Ji",
+        "Ka-Veng Yuen"
+      ],
+      "abstract": "Generative robot policies, including vision-language-action models (VLAs) and world-action models (WAMs), generate an action chunk by jointly refining a sequence of action tokens, one per future action. These tokens inherit rotary position encoding (RoPE), which relates two tokens by how many steps apart they are. However, existing positional encodings represent action-token relations primarily by their positions in the sequence, overlooking the motion induced by the actions are taken and in what order. We propose Action-Transport RoPE (AT-RoPE), which advances the encoding at each step by a rotation determined by the action rather than by a fixed one. Each current noisy action parameterizes an orthogonal operator, and these operators are composed in execution order, so that the prefix transformations of two tokens differ by the composition of the actions between them. AT-RoPE reduces to RoPE-style rotation when the step is action-independent and to an order-insensitive summed prefix when the operators commute. For backbones with rotary attention, a complementary pathway further conditions query-key matching on the actions being compared. Across four VLA and WAM backbones, AT-RoPE improves success on LIBERO and RoboTwin 2.0 for every backbone, with consistent gains on long-horizon tasks, and improves zero-shot robustness on LIBERO-Pro and LIBERO-Plus. Ablations confirm that ordered composition outperforms prefix-free and summed-prefix alternatives, and rollouts with AT-RoPE are smoother.",
+      "url": "https://arxiv.org/abs/2612.37738",
+      "pdf": "https://arxiv.org/pdf/2612.37738",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "VLA / action-token positional encoding",
+        "reason": "Directly modifies how generative VLA and world-action policies encode action-chunk tokens, with gains across four backbones on LIBERO and RoboTwin 2.0 plus robustness tests, though the abstract gives no effect sizes and the gains may be modest."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.37657",
+      "title": "PipeKV: Low-Latency Inference for Flow-Matching Robot Policies via Progressive KV Refresh",
+      "authors": [
+        "Di Wu",
+        "Xiaohui Wang",
+        "Rongtian Shen",
+        "Lihao Shang",
+        "Zhiwei Feng"
+      ],
+      "abstract": "Real-time robotic manipulation requires rapid action updates, yet the inference latency of vision-language-action (VLA) policies and world-action models (WAMs) constrains closed-loop responsiveness. To address this limitation, we propose PipeKV, a progressive KV refresh framework for robotic policies built on a decoupled architecture comprising a conditional backbone and an action expert, where conditioning information is conveyed through layer-wise key-value (KV) caches. PipeKV leverages historical KV caches to initiate the action expert before the current observation has been fully encoded, while progressively incorporating KV caches from the current observation, thereby overlapping observation encoding with multi-step action generation. To mitigate the conditional distribution shift between training with exclusively current-observation KV caches and inference with a mixture of historical and current-observation KV caches, we further construct temporally paired observations and generate stage-dependent mixed-KV conditioning. PipeKV achieves task success rates of 96.45% on LIBERO with $\u03c0_{0.5}$ and 91.06% on RoboTwin 2.0 with Fast-WAM, while maintaining performance comparable to the corresponding baselines. Notably, it also reduces inference time by 27.9% and 26.6%, respectively. Real-robot experiments further demonstrate the feasibility of deploying PipeKV on physical robots, its ability to adapt in closed loop to target-location changes, and its improved task success rates over the corresponding baselines in highly dynamic environments.",
+      "url": "https://arxiv.org/abs/2612.37657",
+      "pdf": "https://arxiv.org/pdf/2612.37657",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 6,
+        "novelty": 6,
+        "topic": "VLA / robot policy inference acceleration",
+        "reason": "Directly targets VLA and flow-matching manipulation policy latency with real-robot validation on LIBERO and RoboTwin, though the gain is an engineering speedup (27% latency cut) on existing backbones rather than a new manipulation capability, and the abstract does not give a clear methodological comparison against baselines beyond claimed parity."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.37531",
+      "title": "PER: Learning Active Perception for Bimanual Manipulation via Role and Viewpoint Prediction",
+      "authors": [
+        "Wenjiang Xu",
+        "Yanan Hao",
+        "Pengfei Yi",
+        "Yingjie Ma",
+        "Wanting Li"
+      ],
+      "abstract": "Vision--language--action (VLA) policies predict robot actions from visual feedback and language instructions. On common bimanual robot platforms, task-relevant regions often occupy few pixels in the distant head-camera view. As the arms move, these regions can also become occluded or fall outside the wrist cameras' fields of view. We propose PER, a bimanual VLA framework that integrates active perception and manipulation. During single-arm manipulation, PER assigns the other arm to observation so that its wrist camera follows the manipulating gripper and provides close-up views of task-relevant regions, while both arms can manipulate together when the task requires it. A Perception Expert predicts each arm's role and five-dimensional relative viewpoint for each step of an action chunk, with the viewpoint specifying the observing camera's position and viewing direction relative to the manipulating gripper. Conditioned on these per-step role and viewpoint predictions, an Action Expert jointly generates both arms' trajectories. PER achieves the highest mean success rate in both simulation and real-world experiments. These results, together with our ablation studies, demonstrate the benefits of explicitly modeling arm roles and relative viewpoints for bimanual manipulation.",
+      "url": "https://arxiv.org/abs/2612.37531",
+      "pdf": "https://arxiv.org/pdf/2612.37531",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation",
+        "Perception / vision"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "Bimanual VLA / active perception",
+        "reason": "Directly targets bimanual table-top VLA manipulation with a concrete, ablated idea (arm roles and relative viewpoints for an active wrist-camera observer), though the gains are only described as the highest mean success rate, without magnitudes in the abstract."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.37306",
+      "title": "Ego4Wrist: What the Wrist Sees from Egocentric Videos",
+      "authors": [
+        "Tomoya Kaichi",
+        "Daichi Yashima",
+        "Ryosuke Watanabe",
+        "Koki Seno",
+        "Komei Sugiura",
+        "Jeffrey Ichnowski"
+      ],
+      "abstract": "Wrist-mounted observations provide detailed visual information about hand-object interactions and are widely used in robot manipulation policies. However, despite the growing availability of human egocentric videos for manipulation learning, most are captured from head-mounted cameras, leaving wrist-view videos comparatively scarce. To address this gap, we propose Ego4Wrist, a framework that leverages head-mounted egocentric recordings for human wrist-view video synthesis, enabling existing datasets to serve as an additional source of wrist-view training data for robot learning. Ego4Wrist adapts a pretrained video diffusion model by jointly conditioning generation on the input egocentric video, reconstructed scene geometry rendered from the target wrist viewpoint, and hand-object interaction cues. To handle the substantial viewpoint change, we introduce a geometry-aware 4D rotary position embedding that incorporates spatial correspondences between the egocentric and wrist views. Experiments demonstrate that Ego4Wrist generates high-fidelity wrist-view videos that preserve fine-grained hand-object interactions. Furthermore, we find that augmenting robot policy training with the generated videos improves action prediction accuracy and downstream task success, highlighting the potential of leveraging large-scale egocentric video datasets for wrist-view supervision.",
+      "url": "https://arxiv.org/abs/2612.37306",
+      "pdf": "https://arxiv.org/pdf/2612.37306",
+      "published": "2026-12-22",
+      "primary_category": "cs.CV",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 6,
+        "novelty": 7,
+        "topic": "VLA / data augmentation for wrist-view manipulation",
+        "reason": "Addresses the scarcity of wrist-view training data for manipulation policies by synthesizing wrist views from egocentric video, a practical and relevant idea, though the abstract gives no quantitative results to judge soundness."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.37085",
+      "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
+      "authors": [
+        "Yuxuan Xiao",
+        "Changtong Chen",
+        "Yao Li",
+        "Shuai Shao",
+        "Weikai Shi",
+        "Zhimeng Zhao",
+        "Meng Wang",
+        "Ruoyu Pang",
+        "Jianmin Ji",
+        "Yanyong Zhang"
+      ],
+      "abstract": "Recent work leverages effective reinforcement learning (RL) strategies to further improve pretrained Vision-Language-Action (VLA) models by steering action noise. However, applying such approaches to contact-rich manipulation faces three practical challenges. First, vision-only noise steering lacks explicit force/torque feedback to capture fine-grained contact dynamics that are important for action noise initialization. Second, directly steering action noise across high-dimensional action spaces and temporal horizons leads to inefficient exploration. Third, low-frequency action chunk generation limits timely responses to high-frequency contact variations during execution. To address these challenges, we propose ForceSteer, a force-aware real-world RL framework that enhances pretrained VLA models through force-guided action noise steering and adaptive compliance control. Specifically, to determine how to steer VLA actions under varying contact conditions, ForceSteer incorporates recent force/torque history alongside visual and proprioceptive observations into the noise initialization. Moreover, to improve exploration efficiency, we introduce an autoregressive noise generation mechanism that decomposes high-dimensional latent noise into consecutive low-dimensional blocks. During execution, to enable timely responses to contact variations, we develop a force-adaptive compliance control strategy that dynamically adjusts action execution using high-frequency force feedback. Additionally, we design force-aware rewards that penalize excessive interaction forces, force fluctuations, and abrupt motions to encourage safe and stable contact behavior. Extensive real-robot experiments on diverse contact-rich manipulation tasks demonstrate that ForceSteer outperforms competing methods in task success rates while reducing peak interaction forces in assembly tasks.",
+      "url": "https://arxiv.org/abs/2612.37085",
+      "pdf": "https://arxiv.org/pdf/2612.37085",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation",
+        "General robotics"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 6,
+        "novelty": 6,
+        "topic": "VLA RL fine-tuning with force feedback",
+        "reason": "Directly targets contact-rich table-top manipulation with real-robot VLA RL, but the abstract stacks several incremental components (force-conditioned noise init, autoregressive noise blocks, compliance control, force rewards) with little detail on baselines or statistics."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.37079",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "authors": [
+        "Kangye Ji",
+        "Yanze Zou",
+        "Hanyun Cui",
+        "Zhijian Fang",
+        "Yuzhi Huang",
+        "Jingyan Jiang",
+        "Chenglei Wu",
+        "Yuan Meng",
+        "Zhi Wang"
+      ],
+      "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30$\\times$ end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+      "url": "https://arxiv.org/abs/2612.37079",
+      "pdf": "https://arxiv.org/pdf/2612.37079",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "VLA inference acceleration (flow-based policies)",
+        "reason": "Directly targets the latency of flow-based VLA and manipulation policies with a novel rolling-pipeline single-pass denoising scheme, though the broad 30x speedup claim needs checking against the benchmarks."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36781",
+      "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+      "authors": [
+        "Zeyuan He",
+        "Tianjia Liu",
+        "Yang-Tian Sun",
+        "Zehuan Huang",
+        "Rui Wang",
+        "Yan-Pei Cao",
+        "Li Jiang",
+        "Xiaojuan Qi"
+      ],
+      "abstract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
+      "url": "https://arxiv.org/abs/2612.36781",
+      "pdf": "https://arxiv.org/pdf/2612.36781",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "Visual action representation for world models and manipulation policies",
+        "reason": "Proposes pixel-aligned canonical coordinate maps as a shared visual action format for action-conditioned world models and policy prediction, with RoboTwin2.0 and real table-top results, so it is directly relevant, though the abstract gives few quantitative details."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36461",
+      "title": "FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning",
+      "authors": [
+        "Xiyuan Yang",
+        "Lingjie Chen",
+        "Pinxin Liu",
+        "Shentao Yang",
+        "Tianxin Wei",
+        "Chenyue Li",
+        "Xuying Ning",
+        "Yuejia Li",
+        "Jing Lyu",
+        "Jianshu Zhang",
+        "Bingxuan Li",
+        "Rui Pan",
+        "Hanghang Tong",
+        "Jingrui He",
+        "Zhenyu Liao"
+      ],
+      "abstract": "Open vision-language models (VLMs) show strong performance and generalization as robot policies on embodied benchmarks such as LIBERO, LIBERO-Pro, RoboDojo, and RoboLab-120. However, they often think too much: more than 3,200 reasoning tokens per decision on average, which leads to over 4 s of latency per action even when served on a GB300. In this report, we present FlashRobo, a general framework that lets an open VLM policy reason and act in near real time. FlashRobo has three components: a post-training recipe for efficient reasoning, a recipe for training a dedicated draft model for multi-token prediction, and a decode megakernel extended to two GPUs. Post-training cuts the generated tokens per episode to 0.66x those of the base policy while raising the success rate by 4.4 points, both on average over four benchmarks and two budgets, the draft model raises the acceptance length from 3.2 to 4.06, and the megakernel runs a decoding step in 4.6 ms against 8.2 ms for SGLang. Together, they bring the thinking time per LIBERO decision from 18.2 s to 1.3 s: the VLM policy runs at about 1 Hz, and half of its decisions on LIBERO take under 0.75 s with full chains of thought. We release the whole pipeline, so that it can be applied to any open VLM.",
+      "url": "https://arxiv.org/abs/2612.36461",
+      "pdf": "https://arxiv.org/pdf/2612.36461",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 7,
+        "novelty": 5,
+        "topic": "VLA inference efficiency",
+        "reason": "Directly targets VLM robot policies on LIBERO manipulation with concrete latency and success-rate numbers, but its contribution is mainly engineering acceleration (distillation, draft model, megakernel) of known techniques rather than a new manipulation method."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36454",
+      "title": "Alignment-Keyed Replay: Retrieving by Execution Phase to Specialize Vision-Language-Action Models",
+      "authors": [
+        "Mateo Andr\u00e9s Valc\u00e1rcel R\u00edos",
+        "Eleni Dimitra Papadopoulou",
+        "Gabriel Esteban Qui\u00f1ones Morales",
+        "Akira Tatsuya Shigemori",
+        "Mariana Isabel Cifuentes Robledo",
+        "Jason Scott"
+      ],
+      "abstract": "When a robot specializes a pretrained policy by replaying past experience, the replayed samples should match what the robot is doing, not merely what it sees. A recent experience-replay method for vision-language-action (VLA) models retrieves stored samples by cosine similarity between frozen visual embeddings, so frames from different stages of a manipulation that look alike, such as approaching an object and retreating from it, can retrieve each other. We propose phase-aware replay, which changes only the key that ranks replay candidates. To separate the stage of execution from appearance, a causal temporal encoder maps a short window of past visual embeddings to a temporal key, and we train this encoder with an existing self-supervised video-alignment objective on successful trajectories. Retrieval then ranks stored samples by a weighted sum of visual and temporal-key similarity, and the policy, adaptation objective, replay capacity, and inference procedure stay unchanged. We adapt OpenVLA to 10 held-out LIBERO-Long and LIBERO-Spatial tasks under appearance and layout shifts and compare phase-aware replay with seven baselines, including matched cosine retrieval and keys built from elapsed time or pooled frame history, and two reference conditions. In our experiments, 34% of the five nearest cosine neighbors come from an incompatible phase. Phase-aware replay raises the fraction of phase-compatible neighbors by 16 points and raises macro target-domain success with 12 target demonstrations by 6.4 percentage points relative to matched cosine replay (paired 95% confidence interval [2.3, 10.5]), with a 0.9-point drop in prior-domain success. The results suggest that retrieving by execution phase rather than appearance aids low-data specialization when visually similar frames recur across stages of a task.",
+      "url": "https://arxiv.org/abs/2612.36454",
+      "pdf": "https://arxiv.org/pdf/2612.36454",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 6,
+        "topic": "VLA specialization via experience replay",
+        "reason": "Directly targets OpenVLA adaptation on LIBERO table-top tasks with a clean ablation against matched cosine replay and a paired CI, though the gain is modest, the evaluation is simulation-only, and the change is a retrieval-key tweak."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36421",
+      "title": "SLOVA: Multi-Task Policy Learning via Visual-Action Alignment for Separating Look-Alike Observations Whose Actions Differ",
+      "authors": [
+        "Yichen Wang",
+        "Yusei Shuto",
+        "Danilo Vasconcellos Vargas"
+      ],
+      "abstract": "Many multi-task manipulation policies are trained from demonstrations with a loss on the output of an action head, which also trains the visual encoder end to end. Observations that look alike can call for different actions, yet this loss never directly asks the visual features to separate them. We add a visual-action alignment objective, a contrastive loss between the policy's visual features and the latent of an action auto-encoder. For each observation, the objective asks its visual features to identify the following action chunk among all chunks in a training batch. Its gradient therefore concentrates on observations that the visual encoder cannot yet separate but whose actions differ. The objective is training-only and adds no parameters at deployment. Our policy, SLOVA, reaches 96.2% average success on 130 simulated tasks in five LIBERO suites and 95.7% on LIBERO-90, the largest suite. In real-world tests on a low-cost arm, it succeeds in 82.5% of 160 trials over eight tasks. Removing the objective lowers the success rate on LIBERO-90 by 6.35 percentage points. These results suggest that supervising the visual features directly, and not only through the action head, can raise the success of multi-task imitation learning.",
+      "url": "https://arxiv.org/abs/2612.36421",
+      "pdf": "https://arxiv.org/pdf/2612.36421",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "VLA / robot policy",
+        "reason": "Directly targets multi-task imitation-learning manipulation policies with a training-only visual-action contrastive objective; strong LIBERO results and real-arm validation make it a worthwhile read, though the gains are a single-ablation claim on simulation benchmarks."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36361",
+      "title": "Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs",
+      "authors": [
+        "TRI Raiden Team",
+        "Anthony Liang",
+        "Isabella Huang",
+        "Shun Iwase",
+        "Muhammad Zubair Irshad",
+        "Arsh Tangri",
+        "Chen Xu",
+        "Ge Yan",
+        "Basile Van Hoorick",
+        "Swati Gupta",
+        "Haruki Nishimura",
+        "John Shepherd",
+        "Jonathan Yao",
+        "Patrick Tree Miller",
+        "Aijia Yang",
+        "Thomas Deng",
+        "Cameron Omid Smith",
+        "Derick Seale",
+        "Rodolfo Bravo",
+        "Emma Dixon",
+        "Thomas Nong",
+        "Nicolas Espinosa-Dice",
+        "Edwardo Martinez",
+        "Pavel Tokmakov",
+        "Vitor Campagnolo Guizilini",
+        "Masha Itkina",
+        "Krishna Murthy Jatavallabhula",
+        "Sergey Zakharov"
+      ],
+      "abstract": "Progress in robot learning relies on collecting demonstrations and evaluating policies, and both demand substantial engineering effort before producing results. We present Raiden, an open-source toolkit for bimanual YAM arms that lowers this cost on both sides. For data collection, it handles camera calibration, multi-modal perception, and teleoperation. For evaluation, it provides policy serving, controlled initial conditions, scoring, and statistically rigorous comparisons. We also present its counterpart, Raiden-Sim, which runs the same pipeline unchanged on a digital twin of the station, so operators can collect demonstrations without robot hardware and policies can be evaluated automatically. We release the twins already tuned to their real stations, along with a benchmark of nine bimanual tasks, each with 200 teleoperated demonstrations. We evaluate two vision-language-action models (VLAs), two world-action models (WAMs), and an agentic vision-language model (VLM) system on all nine tasks, in and out of distribution, totaling 3,150 real rollouts, each repeated in simulation from the same initial condition. Without any simulation finetuning or co-training, the twins agree strongly with real evaluation, with a mean per-task Pearson r of 0.82 for in-distribution initial conditions and 0.86 out of distribution. Pooled over all tasks, the twins also rank the five policies in the same order as the real evaluation. This suggests that Raiden-Sim can identify the most promising policies before real-robot evaluation. Beyond evaluation, the twins let slow agentic systems produce training data for fast policies. Finetuning a VLA on the agent's successful rollouts in simulation raises its real-robot success rate from 13% to 30% while running 9x faster than the agent.",
+      "url": "https://arxiv.org/abs/2612.36361",
+      "pdf": "https://arxiv.org/pdf/2612.36361",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation",
+        "Perception / vision"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 8,
+        "novelty": 7,
+        "topic": "VLA policy evaluation and digital-twin benchmark",
+        "reason": "A large-scale (3,150 real rollouts) open-source study of bimanual table-top manipulation that checks whether a digital twin predicts real VLA policy rankings, which directly bears on how policies are evaluated."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36281",
+      "title": "4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation",
+      "authors": [
+        "Haoming Li",
+        "Yezhou Yang",
+        "Taha Shaheen",
+        "Xuechao Zhang",
+        "Tingyu Zhang",
+        "Heni Ben Amor",
+        "Yu Zhang",
+        "Xu Xie"
+      ],
+      "abstract": "Tactile sensing is critical for contact-rich manipulation, yet tactile sensors remain costly, fragile, and absent from most robot datasets. We present 4DTac, which lets robot policies perceive and predict contact without tactile hardware by treating touch as 3D geometry. 4DTac introduces three components. (i) A geometry-driven procedure that synthesizes pseudo-tactile signals from object geometry and pose. (ii) A lightweight 3D-aware renderer that infers these signals from camera-derived scene geometry and robot kinematics alone, enabling sensor-free deployment. (iii) A dedicated tactile expert that integrates the rendered signals into a world action model as a 4D tactile modality, jointly predicting tactile dynamics, video, 3D pointmaps, and actions. Without a tactile sensor, adding 4DTac raises the world action model flex-$\u03c0$ on the touch-centric UniVTAC benchmark from 78.8% to 82.8%, above the sensor-reading TacDyn-WAM, and a Code-as-Policies pipeline from 64.0% to 97.4%; flex-$\u03c0$ + 4DTac reaches 98.7% and 92.3% on LIBERO and LIBERO-Plus. On real tactile data, rendered images keep the open-loop errors of the visuo-tactile policy VTAM far closer to those with its GelSight input than with no contact. Fine-tuned only in a digital twin, flex-$\u03c0$ + 4DTac raises zero-shot success over flex-$\u03c0$ on a real UR5 arm without tactile sensors from 63.3% to 73.3%.",
+      "url": "https://arxiv.org/abs/2612.36281",
+      "pdf": "https://arxiv.org/pdf/2612.36281",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "Tactile-free contact perception for manipulation",
+        "reason": "Directly targets table-top contact-rich manipulation with VLA/world-action policies and reports real UR5 zero-shot gains, though the tactile signal is synthesized from geometry and the evaluation is partly on a benchmark the authors designed."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36206",
+      "title": "PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models",
+      "authors": [
+        "Aleksandar Krnjaic",
+        "Guodong Long",
+        "Dinh Dang Khoa Le",
+        "Dikai Liu"
+      ],
+      "abstract": "Vision-language-action (VLA) models have demonstrated strong performance in robotic manipulation, yet the conditions under which a given execution horizon maximises task success are an open research question. The execution horizon sets how many actions the robot takes before incorporating a new observation, resulting in a trade-off between timely corrections at short horizons and coordinated motion with less frequent inference at long horizons. State-of-the-art methods for adapting VLA execution horizons often use visual or motion cue heuristics derived from demonstrations to predict a horizon or trigger replanning during execution. We introduce PlanSpan, a horizon policy trained with reinforcement learning to select how many actions to execute from each sequence proposed by a frozen VLA. We formulate horizon selection as a Semi-Markov decision process in which each decision spans the execution of a selected action prefix. We train a lightweight horizon policy conditioned on the proposed action sequence, visual features and proprioceptive information to select an optimal execution horizon, using a single undiscounted terminal reward. We introduce the Horizon Wager, an analytically solvable task, and prove that a policy optimised for success alone outperforms the best fixed baseline while making fewer queries. Across two VLA backbones on 50 MetaWorld tasks, PlanSpan achieves a 7.9-10.5% higher success rate with 71.4-74.1% fewer VLA calls per episode than the most successful baseline for each backbone. Project page: https://alek5k.github.io/plan_span/",
+      "url": "https://arxiv.org/abs/2612.36206",
+      "pdf": "https://arxiv.org/pdf/2612.36206",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation",
+        "General robotics"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "VLA execution horizon adaptation",
+        "reason": "Directly targets the VLA inference-vs-control trade-off with an RL horizon policy over a frozen VLA, reporting higher success with about 72% fewer VLA calls on 50 MetaWorld tasks across two backbones, though evaluation is simulation-only and the gains are not yet tested on real hardware."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36161",
+      "title": "DexDual: Coordination-Aware and Contact-Guided Action Generation for High-DoF Bimanual Dexterous Manipulation",
+      "authors": [
+        "Di Wu",
+        "Hongqing Liu",
+        "Jiahao Zhu",
+        "Wei Chai",
+        "Xuetao Xing",
+        "Huaxia Xia"
+      ],
+      "abstract": "Existing methods typically treat both hands' multi-joint actions as a unified whole, without explicitly modeling dynamic inter-hand coordination or intra-hand finger-object contact, limiting adaptation to changing global coordination and local physical-interaction demands. To address this issue, we propose DexDual, an action-generation framework for high-DoF bimanual dexterous manipulation. First, we propose Bimanual Collaboration Pattern Embedding, which maps bimanual coordination patterns to action-token embeddings to explicitly model dynamic functional coordination between the two hands. Second, we propose a contact-guided action-dimension-adaptive generation mechanism that uses predicted future per-finger contact probabilities to dynamically adjust the Flow Matching loss weights of the corresponding finger joints. In addition, we design a contact-prediction-guided asynchronous Flow Matching mechanism that assigns local denoising clocks to different action dimensions according to per-frame, per-finger contact probabilities, thereby prioritizing the denoising of action dimensions associated with critical physical interactions. Across the five bimanual tasks in DexJoCo, DexDual achieves average success rates of 56.67% and 41.73% under object- and full-randomization settings, respectively, exceeding $\u03c0_{0.5}$ by 24.77 and 23.43 percentage points. It also achieves favorable closed-loop performance on selected bimanual tasks in DexJoCo-X and Bench2Dex and is validated on two real-robot bimanual dexterous manipulation tasks.",
+      "url": "https://arxiv.org/abs/2612.36161",
+      "pdf": "https://arxiv.org/pdf/2612.36161",
+      "published": "2026-12-22",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "Table-top manipulation"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 6,
+        "topic": "Bimanual dexterous manipulation",
+        "reason": "Directly on bimanual table-top dexterous manipulation with a flow-matching action generator benchmarked against \u03c00.5, with real-robot validation, though the gains are reported on the authors' own DexJoCo benchmark and the contact-guided loss weighting is an incremental extension."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.36153",
+      "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
+      "authors": [
+        "Donghwan Kim",
+        "Taewook Kang",
+        "Hyeonbeom Choi",
+        "Jonghyun Choi",
+        "Tae-Kyun Kim"
+      ],
+      "abstract": "Test-time scaling (TTS) has recently emerged as a powerful paradigm for improving Vision-Language-Action (VLA) models without requiring expensive fine-tuning. However, existing TTS approaches typically rely on training external verifiers or are strictly limited to autoregressive action decoders. To address these limitations, we introduce Likelihood-Based Visual Prompting (LVP), a training-free, verifier-free test-time scaling framework and reveal that generalist VLA policies can serve as their own inherent verifiers. LVP first projects action candidates directly into the 2D image space via perspective-aware action projection, overlaying future trajectory and gripper poses as structured visual prompts. We then reframe action verification as an evaluative Visual Question Answering (VQA) task. By prompting the VLA to evaluate the quality of the visually prompted action via a multiple-choice question (e.g., grading the action from \"Poor\" to \"Excellent\"), we leverage the model's internal conditional token likelihoods to compute an expected action quality score for candidate ranking. Furthermore, we introduce an attention-guided token pruning mechanism to alleviate the computational overhead of processing multi-sample visual prompts. By leveraging the visual attention maps generated during the action proposal stage, LVP dynamically discards task-irrelevant visual tokens during the verification phase. In the experiments, LVP improves autoregressive and diffusion/flow-matching based VLA models across diverse simulation and real-world benchmarks.",
+      "url": "https://arxiv.org/abs/2612.36153",
+      "pdf": "https://arxiv.org/pdf/2612.36153",
+      "published": "2026-12-22",
+      "primary_category": "cs.CV",
+      "topic_tags": [
+        "VLA / robot policy"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 9,
+        "quality": 7,
+        "novelty": 7,
+        "topic": "VLA / test-time scaling",
+        "reason": "Directly targets VLA policy improvement at test time with a training-free, verifier-free method that works across autoregressive and diffusion/flow-matching VLAs, though the abstract's claims need checking against benchmark results."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.35975",
+      "title": "FOVI-Dex: Foveation enables efficient perceptive learning of dexterous manipulation in simulation",
+      "authors": [
+        "Nicholas M. Blauch",
+        "Nicolas Moenne-Loccoz",
+        "Jayjun Lee",
+        "Patrick Yin",
+        "Asif Rana",
+        "Mohak Bhardwaj",
+        "Jessica Yin",
+        "Sam Mady",
+        "Marilyn Reeb",
+        "Karl Van Wyk",
+        "Nathan Ratliff",
+        "Jae-Hyun Jung",
+        "Ruth Rosenholtz",
+        "Ankur Handa",
+        "Gavriel State"
+      ],
+      "abstract": "Simulation promises to support the next-generation of robot learning, yet training perception-native policies remains challenging and resource-intensive. Here, we combine foveated ray tracing with active perception to achieve large efficiency gains: compared to a uniform resolution baseline, our approach uses 8.8x less rays and 8.9x less vision tokens, supporting 6x more parallel environments and 4.4x higher training throughput. We train a perception-native, language-conditioned policy to control a dexterous arm-hand to find and grasp a specific target object in clutter, with no demonstrations. Using a fixed training budget, FOVI-Dex outperforms uniform resolution baselines, performing approximately 3x better in zero-shot sim2real transfer. We demonstrate extensions of our approach to a stereo humanoid vision system, combining eye (software) and neck (hardware) gaze control to achieve fast and flexible visual focusing, along with a community-oriented SO-101 example in which gaze intelligently selects a target and its target-dependent goal. Our results highlight foveation as a promising direction for sim2real robotics.",
+      "url": "https://arxiv.org/abs/2612.35975",
+      "pdf": "https://arxiv.org/pdf/2612.35975",
+      "published": "2026-12-21",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "Table-top manipulation",
+        "Perception / vision",
+        "General robotics"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 7,
+        "novelty": 6,
+        "topic": "Perceptive dexterous manipulation (sim2real)",
+        "reason": "Trains a language-conditioned arm-hand policy to find and grasp target objects in clutter from vision alone, with quantified sim efficiency gains and a sim2real result, though foveation is a fairly incremental perception-side change."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.35965",
+      "title": "Scaling by Structure: The Champion Solution to the 2026 BEHAVIOR Challenge",
+      "authors": [
+        "Huawei Noah EAI Team"
+      ],
+      "abstract": "What forms can scaling take in embodied intelligence? Modern discussions of scaling have largely centered on increasing training data, neural network size, and computation. Yet an earlier tradition in symbolic AI pursued a complementary route: expanding the knowledge, rules, and procedures available to an intelligent system. These perspectives emphasize different forms of growth: model training on one side, and explicit, executable structure on the other. As multimodal large language models become increasingly capable of writing and revising code, code-as-policy offers a bridge between these traditions. This raises a central question: can embodied intelligence scale through the construction and refinement of symbolic and programmatic structure? Our BEHAVIOR-1K solution adopts hierarchical physical recursive self-improvement (HiPhys-RSI) to explore this direction. With the VLM backbone frozen, an agent builds robotic pipelines using classical perception, planning, and control methods, then diagnoses failures and revises its code using execution feedback and videos. Knowledge accumulates as reusable procedures, tools, constraints, and conditional behaviors. Inference-time routing selects among these pipelines and VLA policies. We compare this system with multiple vision-language-action models trained end to end, examining task performance, generalization, and feedback-driven refinement. We also use pipeline-generated trajectories to fine-tune VLAs, exploring if executable program refinement can support learned policy improvement.",
+      "url": "https://arxiv.org/abs/2612.35965",
+      "pdf": "https://arxiv.org/pdf/2612.35965",
+      "published": "2026-12-21",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Perception / vision"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 7,
+        "quality": 6,
+        "novelty": 6,
+        "topic": "VLA / code-as-policy",
+        "reason": "Compares code-as-policy pipelines against end-to-end VLAs on BEHAVIOR-1K and uses pipeline trajectories to fine-tune VLAs, which is directly on-topic, but the abstract is framing-heavy and mostly reports a challenge solution, so the empirical claims need checking."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.35884",
+      "title": "Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial",
+      "authors": [
+        "Khagendra Khatri",
+        "Moayed Daniel Daneshyari"
+      ],
+      "abstract": "Which weights cause a robot policy to fail after quantization, and when does restoring them recover task success? We test vision-language-action policies in paired closed-loop episodes on LIBERO-Spatial using simulated weight-only quantization. In Cosmos Policy, symmetric per-channel four-bit rounding of the timestep embedder alone reduced success from 97/100 to 0/100 across two disjoint panels. On one 50-episode panel, quantizing only the first timestep projection yielded 0/50 successes, while quantizing only the second yielded 50/50. Keeping the first projection at reference precision while quantizing the other 453 eligible linear weight tensors recovered 48/50, compared with 49/50 at reference precision. Grouped four-bit rounding of all 454 tensors also reached 49/50. In OpenVLA-OFT, protecting the action-output projection raised four-bit success from 8/50 to 49/50 but left per-channel three-bit success at 0/50. In Octo-Small, quantizing the output projection alone eliminated success, while restoring it in the four-bit head recovered 23/50 against 35/50 at reference precision. These results show why testing a layer in isolation and measuring the benefit of protecting it answer different questions. The experiments assess sensitivity in simulation. Deployment speed and memory use remain unmeasured.",
+      "url": "https://arxiv.org/abs/2612.35884",
+      "pdf": "https://arxiv.org/pdf/2612.35884",
+      "published": "2026-12-21",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 6,
+        "novelty": 6,
+        "topic": "VLA quantization and sensitivity analysis",
+        "reason": "Directly studies which weights of VLA policies (Cosmos Policy, OpenVLA-OFT, Octo) cause failure under low-bit quantization, using paired closed-loop LIBERO-Spatial episodes, but the evidence is simulation-only with 50-episode panels and deployment metrics are unmeasured."
+      },
+      "verdict": "include"
+    },
     {
       "id": "2612.35449",
       "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
