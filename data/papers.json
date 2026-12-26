@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:15:54Z",
+  "updated": "2026-12-26T17:56:48Z",
   "papers": [
     {
       "id": "2612.41454",
@@ -35,8 +35,110 @@
         "relevance": 9,
         "quality": 7,
         "novelty": 6,
-        "topic": "VLA vs world action model comparison",
-        "reason": "A controlled, same-data comparison of VLA and world-action-model policies on LIBERO, RoboTwin, RoboCasa, and real robots directly tests what drives manipulation-policy performance, though the real-world trial counts and the gains are modest and the novelty is mainly empirical."
+        "topic": "VLA / world action model comparison",
+        "reason": "A controlled, backbone-matched comparison of VLA vs. world-action-model policies on LIBERO, RoboTwin, RoboCasa, and real tasks directly addresses manipulation policy design, with a clear video-supervision ablation, though gains are modest and the real-world trial counts are small."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.41437",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "authors": [
+        "Zhexuan Xu",
+        "Yuchen Yan",
+        "Zuojun Li",
+        "Ke Cheng",
+        "Changwei Peng",
+        "Hao Lin",
+        "Chunyang Zhu",
+        "Zhen Guo",
+        "Zhanpeng Huang",
+        "Ranwen Jia",
+        "Caizimu Shen",
+        "Jialin Zhang",
+        "Xu Fu",
+        "Lei Ke",
+        "Zhijun Chen",
+        "Yanghao Li",
+        "Wenhao Tang",
+        "Wenbo Li",
+        "Yinuo Chen",
+        "Qi Yao",
+        "Ke Yang",
+        "Weiyang Wang",
+        "Shengbang Liu",
+        "Yufan Chen",
+        "Haoyang Yu",
+        "Tianlin Li",
+        "Quanlu Zhang",
+        "Boxun Li",
+        "Feng Gao",
+        "Chao Yu",
+        "Yu Wang"
+      ],
+      "abstract": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 percentage points over Qwen3.8-27B), achieving 89.0% on LIBERO and 88.3% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 transfers zero-shot to four single- and dual-arm physical robot platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.",
+      "url": "https://arxiv.org/abs/2612.41437",
+      "pdf": "https://arxiv.org/pdf/2612.41437",
+      "published": "2026-12-24",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "VLA / robot policy",
+        "Table-top manipulation",
+        "Perception / vision",
+        "General robotics"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 6,
+        "novelty": 6,
+        "topic": "VLA / RL for robot-use agents",
+        "reason": "Scales online RL for VLM-based manipulation across many simulators with real-robot zero-shot transfer, though the headline gains are large and self-reported with limited verification from the abstract alone."
+      },
+      "verdict": "include"
+    },
+    {
+      "id": "2612.41434",
+      "title": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "authors": [
+        "Sooyoung Kim",
+        "Nicolas Dickenmann",
+        "Sai Haneesh Allu",
+        "Daniel Wu",
+        "Jack Xu",
+        "Ankit Goyal"
+      ],
+      "abstract": "Recent work shows that agents based on large language models can act as robot policies that plan movements and adapt them through visual feedback. These results use robots with parallel grippers, and it remains unclear whether the approach extends to dexterous manipulation, where an agent must coordinate multiple joints across the arms, hands and torso. We present ProDigi, an agentic policy for bimanual dexterous manipulation. In a one-time preparation phase, before it sees any task, ProDigi uses a robot model, camera calibration and basic motion-checking tools to write and test its own code for perception, motion planning and grasping. During a task, it plans each second of motion for all 57 joints of the Proception 1 robot from camera images and joint measurements, and then observes the result. To study such agents under controlled conditions, we introduce RoboLab-Dex, which places a simulated Proception 1 in the 120 tasks of the RoboLab-120 benchmark. ProDigi solves 110 of these tasks (91.7%), and 113 (94.2%) with scoring corrections, compared with 89.2% for the best published result on RoboLab-120, which uses the original single-arm robot with a parallel-jaw gripper. Ablation studies show that preparation and a movable waist contribute most to this result, and that a newer model helps more than additional reasoning. On the physical robot, ProDigi succeeds zero-shot in 12 of 15 trials across five tasks, including sorting waste and stacking bowls.",
+      "url": "https://arxiv.org/abs/2612.41434",
+      "pdf": "https://arxiv.org/pdf/2612.41434",
+      "published": "2026-12-24",
+      "primary_category": "cs.RO",
+      "topic_tags": [
+        "Table-top manipulation",
+        "Perception / vision",
+        "General robotics"
+      ],
+      "flags": [],
+      "reputation": {
+        "reputable": false,
+        "max_h_index": null,
+        "max_citations": null,
+        "top_author": null,
+        "reason": "not checked"
+      },
+      "scores": {
+        "relevance": 8,
+        "quality": 6,
+        "novelty": 7,
+        "topic": "Bimanual dexterous manipulation with agentic LLM policies",
+        "reason": "Directly targets table-top bimanual dexterous manipulation with a learned-policy agent and includes ablations and real-robot tests, but evidence is mostly simulation, the physical test is only 15 trials, and the headline gains rely on scoring corrections."
       },
       "verdict": "include"
     },
